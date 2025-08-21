@@ -1,0 +1,50 @@
+import express from "express"
+import dotenv from "dotenv"
+import connectDB from "./database/db.js"
+import userRoute from "./routes/user.route.js"
+import blogRoute from "./routes/blog.route.js"
+import cors from 'cors'
+import cookieParser from 'cookie-parser';
+import path from "path"
+const app = express()
+dotenv.config()
+
+const PORT = process.env.PORT
+
+// default middleware
+app.use(express.json());
+app.use(cookieParser());
+app.use(express.urlencoded({extended:true}));
+app.use(cors({
+
+    origin: "http://localhost:5173",
+    credentials:true
+}))
+
+
+const _dirname = path.resolve()
+
+
+
+// apis
+ app.use("/api/v1/user", userRoute)
+ app.use("/api/v1/blog", blogRoute)
+
+
+app.use(express.static(path.join(_dirname, "/frontend/dist")))
+//  app.get("*",(_, res)=>{
+//     res.sendFile(path.resolve(_dirname, "frontend","dist","index.html"))
+//  })
+
+
+ 
+
+
+app.listen(PORT, ()=>{
+    connectDB()
+    console.log(`Server listen at port ${PORT}`);
+})
+
+
+
+
